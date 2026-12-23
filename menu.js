@@ -15,6 +15,7 @@
       ],
     },
     { label: "お問い合わせ", path: "#contact" },
+    { label: "X（@puru_moon）", path: "https://x.com/puru_moon" },
   ];
 
   const element = (tag, properties, ...children) => {
