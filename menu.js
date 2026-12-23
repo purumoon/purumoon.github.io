@@ -4,7 +4,7 @@
   const PAGES = [
     { label: "ホーム", path: "" },
     { label: "プルムーンについて", path: "#about" },
-    { label: "作ったもの", path: "#works" },
+    { label: "月夜のおくりもの", path: "#works" },
     {
       label: "こころだより",
       path: "kokorodayori/",
