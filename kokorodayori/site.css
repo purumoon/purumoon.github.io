@@ -8,10 +8,6 @@ body {
 }
 a { color: var(--accent); }
 h1 { margin: 0; font-size: 34px; line-height: 1.4; }
-.back {
-  position: sticky; top: 0; z-index: 1; display: block; padding: 10px 16px;
-  color: var(--ink); text-decoration: none; background: #d9e6fa; border-bottom: 1px solid rgba(75, 58, 82, .12);
-}
 .hero { padding: 56px 24px 32px; text-align: center; }
 .hero img { width: 128px; height: 128px; border-radius: 32px; box-shadow: 0 8px 24px rgba(75, 58, 82, .18); }
 .hero h1 { margin-top: 16px; }
