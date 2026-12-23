@@ -53,6 +53,10 @@
   .app span { color: var(--sub); font-size: 14px; word-break: auto-phrase; }
   footer { margin-top: 40px; font-size: 14px; }
   footer a { color: var(--moon); }
+  footer button {
+    margin-left: 10px; padding: 4px 14px; border: 1px solid rgba(255, 255, 255, .25); border-radius: 999px; cursor: pointer;
+    color: inherit; background: rgba(255, 255, 255, .1); font: inherit; font-size: 13px;
+  }
   @media (prefers-reduced-motion: reduce) { .stars i, .moon, .moon.jiggle, main > :not(.moon) { animation: none; } }
 </style>
 </head>
@@ -65,14 +69,14 @@
   <section>
     <p>夜ふかしのおともに、<br>プルムーンへようこそ。</p>
     <p>月あかりをたよりに、<br>あったら毎日が少し楽しくなる、<br>そんなアプリやゲームを作っています。</p>
-    <p>あなたのそばでも、そっと光りますように。</p>
+    <p>あなたのそばでも、<br>そっと光りますように。</p>
   </section>
   <h2>作ったもの</h2>
   <a class="app" href="kokorodayori/">
     <img src="kokorodayori/images/icon.webp" alt="">
     <div><b>こころだより</b><span>今のきもちを記録して、仲間とシェア</span></div>
   </a>
-  <footer><a href="mailto:puru.moon777@gmail.com">お問い合わせ</a></footer>
+  <footer>お問い合わせ<br><a id="address" href="mailto:puru.moon777@gmail.com">puru.moon777@gmail.com</a><button id="copy" type="button">コピー</button></footer>
 </main>
 <script>
   const stars = document.getElementById("stars");
@@ -87,6 +91,19 @@
     moon.classList.remove("jiggle");
     void moon.offsetWidth; // 続けて押しても最初から揺れるよう、アニメーションを初期化する
     moon.classList.add("jiggle");
+  });
+  // メールのアプリが無い端末でも連絡できるよう、アドレスを表示してコピーできるようにする
+  document.getElementById("copy").addEventListener("click", async event => {
+    const button = event.currentTarget;
+    const address = document.getElementById("address");
+    try {
+      await navigator.clipboard.writeText(address.textContent);
+      button.textContent = "コピーしました";
+    } catch {
+      getSelection().selectAllChildren(address); // コピーできないブラウザでは、選択した状態にする
+      button.textContent = "選択しました";
+    }
+    setTimeout(() => { button.textContent = "コピー"; }, 2000);
   });
 </script>
 </body>

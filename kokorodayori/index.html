@@ -29,8 +29,23 @@
 </div>
 <footer>
   <a href="legal/terms.html">利用規約</a><a href="legal/privacy.html">プライバシーポリシー</a><a href="legal/delete.html">アカウントの削除</a>
-  <br><a href="mailto:puru.moon777%2Bkokorodayori@gmail.com">お問い合わせ</a>
+  <p class="contact">お問い合わせ<br><a id="address" href="mailto:puru.moon777%2Bkokorodayori@gmail.com">puru.moon777+kokorodayori@gmail.com</a><button id="copy" type="button">コピー</button></p>
 </footer>
+<script>
+  // メールのアプリが無い端末でも連絡できるよう、アドレスを表示してコピーできるようにする
+  document.getElementById("copy").addEventListener("click", async event => {
+    const button = event.currentTarget;
+    const address = document.getElementById("address");
+    try {
+      await navigator.clipboard.writeText(address.textContent);
+      button.textContent = "コピーしました";
+    } catch {
+      getSelection().selectAllChildren(address); // コピーできないブラウザでは、選択した状態にする
+      button.textContent = "選択しました";
+    }
+    setTimeout(() => { button.textContent = "コピー"; }, 2000);
+  });
+</script>
 <script src="download.js"></script>
 </body>
 </html>
