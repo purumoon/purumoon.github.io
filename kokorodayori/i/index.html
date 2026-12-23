@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<meta name="referrer" content="no-referrer">
+<title>部屋への招待 | こころだより</title>
+<link rel="icon" href="../images/icon.webp">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Zen+Maru+Gothic:wght@500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../site.css">
+</head>
+<body>
+<main class="hero">
+  <img src="../images/icon.webp" alt="">
+  <h1>部屋への招待</h1>
+  <p class="lead" id="lead">こころだよりの部屋に招待されています</p>
+  <a class="button" id="open" hidden>アプリで開く</a>
+  <a class="button sub" id="download" hidden>ダウンロード</a>
+  <p class="note" id="status">アプリが必要です。インストールした後に「アプリで開く」を押してください</p>
+</main>
+<footer><a href="../">こころだよりについて</a></footer>
+<script>
+  // 招待コードは # の後ろに置く。この部分はサーバーに送信されず、アプリにのみ渡す
+  const code = location.hash.match(/^#([0-9a-f]{32})$/);
+  if (code) {
+    const open = document.getElementById("open");
+    open.href = "kokorodayori://i/" + code[1];
+    open.hidden = false;
+  } else {
+    document.getElementById("lead").textContent = "招待リンクが正しくありません";
+    document.getElementById("status").textContent = "リンクをもう一度確認してください";
+  }
+</script>
+<script src="../download.js"></script>
+</body>
+</html>

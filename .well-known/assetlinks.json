@@ -1,0 +1,12 @@
+[
+  {
+    "relation": ["delegate_permission/common.handle_all_urls"],
+    "target": {
+      "namespace": "android_app",
+      "package_name": "app.kokorodayori",
+      "sha256_cert_fingerprints": [
+        "31:54:BA:30:20:72:90:BB:4A:E8:9E:27:C9:BF:E0:18:39:78:5A:58:5F:69:24:26:10:C6:FB:02:47:DF:0C:44"
+      ]
+    }
+  }
+]
