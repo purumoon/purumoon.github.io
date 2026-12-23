@@ -8,6 +8,7 @@
 </head>
 <body>
 <main>
+<a class="back" id="back" href="../" hidden>‹ こころだより</a>
 <h1>アカウントの削除</h1>
 <p class="date">こころだより</p>
 <section>
@@ -45,5 +46,9 @@
 <p>こころだよりの運営者<br>メール: <a href="mailto:puru.moon777%2Bkokorodayori@gmail.com">puru.moon777+kokorodayori@gmail.com</a></p>
 </section>
 </main>
+<script>
+  // アプリにも同梱する文書のため、戻るリンクはサイトで開いた場合に限り表示する（アプリの表示では JavaScript が無効）
+  document.getElementById("back").hidden = !location.protocol.startsWith("http");
+</script>
 </body>
 </html>
