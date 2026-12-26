@@ -1,4 +1,4 @@
-// 直接配布する版がある場合に限り、ダウンロードのボタンを表示する。版の情報はアプリの更新の確認と共通
+// 直接配布用のアプリがある場合に限り、ダウンロードのボタンを表示する。バージョンの情報はアプリの更新の確認と共通
 const versionUrl = new URL("version.json", document.currentScript.src);
 fetch(versionUrl, { cache: "no-store" })
   .then(response => response.json())
